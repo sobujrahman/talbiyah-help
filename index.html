@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>مساعدة حاج تائه · Help a lost pilgrim</title>
+<style>
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; background: #f7f3ea; color: #111; }
+  header { background: #111; color: #d4af5a; padding: 14px 18px; font-weight: 700; display: flex; justify-content: space-between; }
+  main { max-width: 520px; margin: 0 auto; padding: 18px; }
+  .lost { background: #f1e6c8; border-radius: 14px; padding: 16px; text-align: center; }
+  .lost .ar { font-size: 22px; font-weight: 700; }
+  .lost .en { direction: ltr; margin-top: 6px; }
+  .name { font-size: 26px; font-weight: 700; text-align: center; margin: 18px 0 2px; direction: ltr; }
+  .hotel { text-align: center; color: #555; direction: ltr; }
+  .btn { display: block; width: 100%; box-sizing: border-box; border: 0; border-radius: 14px; padding: 16px; margin-top: 12px;
+         font-size: 18px; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; }
+  .wa { background: #1e8449; color: #fff; }
+  .call { background: #111; color: #d4af5a; }
+  .map { background: #fff; color: #111; border: 1px solid #ccc; }
+  .btn small { display: block; font-weight: 400; font-size: 13px; direction: ltr; }
+  .note { color: #666; font-size: 13px; text-align: center; margin-top: 16px; line-height: 1.6; }
+  #status { text-align: center; margin-top: 10px; color: #8e2a20; min-height: 1em; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<header><span>Talbiyah</span><span>مساعدة حاج</span></header>
+<main>
+  <div class="lost">
+    <div class="ar">هذا الحاج تائه. أرجو مساعدته.</div>
+    <div class="en">This pilgrim is lost. Please help.</div>
+  </div>
+
+  <div class="name" id="name"></div>
+  <div class="hotel" id="hotel"></div>
+
+  <button class="btn wa" id="send">
+    أرسل موقعي إلى أهله عبر واتساب
+    <small>Send my location to the family on WhatsApp</small>
+  </button>
+  <div id="status"></div>
+
+  <a class="btn call" id="call">
+    اتصل بالأهل
+    <small id="callNo">Call the family</small>
+  </a>
+  <a class="btn call hidden" id="call2">
+    رقم آخر
+    <small id="callNo2"></small>
+  </a>
+  <a class="btn map hidden" id="hotelMap">
+    موقع الفندق على الخريطة
+    <small>Hotel location on the map</small>
+  </a>
+
+  <p class="note">
+    لا يحفظ هذا الموقع أي بيانات. يُرسَل موقعك فقط إذا سمحت بذلك ثم ضغطت «إرسال» في واتساب.<br>
+    <span dir="ltr">This page stores nothing. Your location is shared only if you allow it and then press send in WhatsApp.</span><br>
+    <span dir="ltr">Emergency · الطوارئ: <b>911</b></span>
+  </p>
+</main>
+<script>
+  // The pilgrim's details are in the link after "#", which is never sent to any server.
+  const p = new URLSearchParams(location.hash.slice(1));
+  const name = p.get('n') || '';
+  const phone = p.get('p') || '';
+  const phone2 = p.get('p2') || '';
+  const hotel = p.get('h') || '';
+  const hotelPin = p.get('l') || '';
+  const digits = (n) => n.replace(/[^0-9]/g, '');
+
+  document.getElementById('name').textContent = name;
+  document.getElementById('hotel').textContent = hotel;
+
+  const call = document.getElementById('call');
+  if (phone) { call.href = 'tel:' + phone; document.getElementById('callNo').textContent = phone; }
+  else { call.classList.add('hidden'); }
+  if (phone2) {
+    const c2 = document.getElementById('call2');
+    c2.href = 'tel:' + phone2; c2.classList.remove('hidden');
+    document.getElementById('callNo2').textContent = phone2;
+  }
+  if (hotelPin) {
+    const m = document.getElementById('hotelMap');
+    m.href = 'https://maps.google.com/?q=' + encodeURIComponent(hotelPin); m.classList.remove('hidden');
+  }
+
+  function openWhatsApp(where) {
+    const text = 'Talbiyah: ' + (name || 'Your pilgrim') + ' has been found. / تم العثور على الحاج.' + (where ? '\n' + where : '');
+    location.href = 'https://wa.me/' + digits(phone) + '?text=' + encodeURIComponent(text);
+  }
+
+  const send = document.getElementById('send');
+  const status = document.getElementById('status');
+  if (!phone) send.classList.add('hidden');
+  send.addEventListener('click', () => {
+    if (!navigator.geolocation) return openWhatsApp('');
+    status.textContent = '…';
+    navigator.geolocation.getCurrentPosition(
+      (pos) => openWhatsApp('https://maps.google.com/?q=' + pos.coords.latitude.toFixed(5) + ',' + pos.coords.longitude.toFixed(5)),
+      () => { status.textContent = 'لم يُسمح بالموقع · Location not allowed'; openWhatsApp(''); },
+      { enableHighAccuracy: true, timeout: 15000 }
+    );
+  });
+</script>
+</body>
+</html>
