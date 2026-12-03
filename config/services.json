@@ -1,0 +1,228 @@
+{
+  "_help": "Edit this file on GitHub to change service contacts and partner links without an app update. Numbers in international format without + (e.g. 8801712345678). Leave whatsapp empty to show 'Coming soon'.",
+  "whatsapp": "966563146787",
+  "phone": "966563146787",
+  "services": {
+    "hotel": {
+      "whatsapp": "",
+      "partners": []
+    },
+    "ziyarahService": {
+      "whatsapp": "",
+      "partners": []
+    },
+    "dates": {
+      "whatsapp": "",
+      "partners": []
+    },
+    "hajjReg": {
+      "whatsapp": "",
+      "partners": []
+    },
+    "umrahPkg": {
+      "whatsapp": "",
+      "partners": []
+    },
+    "catering": {
+      "whatsapp": "",
+      "partners": []
+    },
+    "items": {
+      "whatsapp": "",
+      "partners": []
+    },
+    "muallim": {
+      "whatsapp": "",
+      "partners": []
+    },
+    "wheelchair": {
+      "whatsapp": "",
+      "partners": []
+    }
+  },
+  "_partnerExample": {
+    "name": "Partner name",
+    "note": {
+      "bn": "এক লাইনের বিবরণ",
+      "en": "One-line description"
+    },
+    "url": "https://example.com/?aff=YOURID",
+    "icon": "hotel"
+  },
+  "guides": [],
+  "_guideExample": {
+    "name": "Name",
+    "city": "makkah",
+    "langs": {
+      "bn": "বাংলা, আরবি",
+      "en": "Bangla, Arabic"
+    },
+    "phone": "9665XXXXXXXX"
+  },
+  "markets": [
+    {
+      "city": "makkah",
+      "name": {
+        "bn": "বিন দাউদ সুপারমার্কেট",
+        "en": "BinDawood Supermarket"
+      },
+      "cats": [
+        "dates",
+        "chocolate",
+        "gifts"
+      ],
+      "area": {
+        "bn": "ক্লক টাওয়ার, জাবাল ওমর ও হিলটন, হারামের কাছে",
+        "en": "Clock Tower, Jabal Omar and Hilton, near the Haram"
+      },
+      "note": {
+        "bn": "হাজিদের পরিচিত সুপারমার্কেট; দাম নির্ধারিত।",
+        "en": "A supermarket well known to pilgrims; fixed prices."
+      },
+      "maps": "BinDawood Supermarket Makkah"
+    },
+    {
+      "city": "makkah",
+      "name": {
+        "bn": "কাকিয়া পাইকারি মার্কেট",
+        "en": "Al-Kakiyah Wholesale Market"
+      },
+      "cats": [
+        "dates",
+        "gifts",
+        "prayer"
+      ],
+      "area": {
+        "bn": "শহরের বাইরের দিকে, ট্যাক্সি লাগে",
+        "en": "On the outskirts; take a taxi"
+      },
+      "note": {
+        "bn": "পাইকারি দামে জায়নামাজ, তাসবীহ, খেজুর, আবায়া ও লাগেজ। দরদাম করুন।",
+        "en": "Wholesale prayer mats, prayer beads, dates, abayas and luggage. Bargain."
+      },
+      "maps": "Al Kakiyah Wholesale Market Makkah"
+    },
+    {
+      "city": "makkah",
+      "name": {
+        "bn": "উতাইবিয়া মার্কেট",
+        "en": "Al-Otaibiyah Market"
+      },
+      "cats": [
+        "gifts",
+        "dates",
+        "prayer"
+      ],
+      "area": {
+        "bn": "হারাম থেকে প্রায় ২.৮ কিমি",
+        "en": "About 2.8 km from the Haram"
+      },
+      "note": {
+        "bn": "মক্কার পুরোনো ঐতিহ্যবাহী মার্কেট: কাপড়, খেজুর ও উপহার; দর্জিও আছে।",
+        "en": "One of Makkah’s oldest traditional markets: clothes, dates and gifts; tailors too."
+      },
+      "maps": "Al Otaibiyah Market Makkah"
+    },
+    {
+      "city": "makkah",
+      "name": {
+        "bn": "আজিজিয়া সেন্ট্রাল মার্কেট",
+        "en": "Al-Aziziyah Central Market"
+      },
+      "cats": [
+        "cosmetics",
+        "gold",
+        "prayer"
+      ],
+      "area": {
+        "bn": "আজিজিয়া, মক্কা",
+        "en": "Aziziyah, Makkah"
+      },
+      "note": {
+        "bn": "কাপড়, ব্যাগ, জুতা ও কসমেটিকস; স্বর্ণ ও গয়নার জন্যও ভালো।",
+        "en": "Clothes, bags, shoes and cosmetics; good for gold and jewellery."
+      },
+      "maps": "Aziziyah Commercial Market Makkah"
+    },
+    {
+      "city": "madinah",
+      "name": {
+        "bn": "সেন্ট্রাল খেজুর মার্কেট (সুক আত-তুমুর)",
+        "en": "Central Dates Market (Souq al-Tumoor)"
+      },
+      "cats": [
+        "dates",
+        "chocolate"
+      ],
+      "area": {
+        "bn": "কিং ফয়সাল রোড, মসজিদে নববীর কাছে",
+        "en": "King Faisal Road, near the Prophet’s Mosque"
+      },
+      "note": {
+        "bn": "প্রায় ২০০ রকমের খেজুর ও মিষ্টি; প্যাক করে কুরিয়ারও করে।",
+        "en": "About 200 kinds of dates and sweets; shops can pack and courier."
+      },
+      "maps": "Central Dates Market Madinah"
+    },
+    {
+      "city": "madinah",
+      "name": {
+        "bn": "মসজিদে নববীর কাছের স্বর্ণের দোকান",
+        "en": "Gold shops near the Prophet’s Mosque"
+      },
+      "cats": [
+        "gold"
+      ],
+      "area": {
+        "bn": "মসজিদে নববীর আশেপাশে",
+        "en": "Around the Prophet’s Mosque"
+      },
+      "note": {
+        "bn": "কয়েক ডজন স্বর্ণ ও গয়নার দোকান।",
+        "en": "Dozens of gold and jewellery shops."
+      },
+      "maps": "Gold market near Masjid an-Nabawi Madinah"
+    },
+    {
+      "city": "madinah",
+      "name": {
+        "bn": "মদিনা সেন্ট্রাল মার্কেট",
+        "en": "Madinah Central Market"
+      },
+      "cats": [
+        "gifts",
+        "prayer"
+      ],
+      "area": {
+        "bn": "মদিনা",
+        "en": "Madinah"
+      },
+      "note": {
+        "bn": "বেশিরভাগ বিক্রি পাইকারি; বেশি পরিমাণে কিনলে সুবিধা।",
+        "en": "Mostly wholesale; best for buying in bulk."
+      },
+      "maps": "Madinah Central Market"
+    },
+    {
+      "city": "madinah",
+      "name": {
+        "bn": "বিন দাউদ সুপারমার্কেট",
+        "en": "BinDawood Supermarket"
+      },
+      "cats": [
+        "dates",
+        "chocolate",
+        "gifts"
+      ],
+      "area": {
+        "bn": "মসজিদে নববীর কাছে",
+        "en": "Near the Prophet’s Mosque"
+      },
+      "note": {
+        "bn": "খেজুর, চকলেট ও উপহার; দাম নির্ধারিত।",
+        "en": "Dates, chocolates and gifts; fixed prices."
+      },
+      "maps": "BinDawood Madinah"
+    }
+  ]
+}

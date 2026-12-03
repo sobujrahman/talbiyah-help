@@ -1,5 +1,11 @@
-Help page for Talbiyah hajji cards.
+Public pages and files for the **Talbiyah: Hajj & Umrah Guide** app, served by GitHub Pages at
+https://sobujrahman.github.io/talbiyah-help/
 
-When someone scans the QR code on a lost pilgrim's card, this page lets them send their location to the family on WhatsApp, or call them. The pilgrim's details travel in the link after `#` and are never sent to this server; the page stores nothing.
-
-Source: the Talbiyah app repository (`docs/help-page/index.html`).
+| Path | What it is |
+|---|---|
+| `index.html` | Help page opened by a hajji card's QR code. The pilgrim's details travel in the link after `#` and never reach a server; the page stores nothing. |
+| `privacy/` | Privacy policy (English and Bengali) |
+| `terms/` | Terms of use (English and Bengali) |
+| `delete-data/` | How to delete your data |
+| `config/services.json` | Service contacts, partners and wholesale markets shown in the app. Edit here; the app picks up changes without an update. |
+| `blog/` | Blog posts shown in the app. See `blog/HOW-TO-WRITE.md`. |
